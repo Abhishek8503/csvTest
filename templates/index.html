@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Items Table</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Items Table</h1>
+    </header>
+    <div class="container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %} 
+                <tr>
+                    <td>{{ item.id }}</td> <!-- Use loop.index for sequential numbering -->
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.price }}</td>
+                    <td class="actions">
+                        <form action="/delete/{{ item.id }}" method="post" style="display:inline;">
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+                        <form action="/edit/{{ item.id }}" method="post" style="display:inline;">
+                            <input type="text" name="name" value="{{ item.name }}" required>
+                            <input type="text" name="description" value="{{ item.description }}" required>
+                            <input type="number" step="0.01" name="price" value="{{ item.price }}" required>
+                            <button type="submit" class="edit">Edit</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Add New Item</h2>
+        <form action="/add" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description" required>
+            <label for="price">Price:</label>
+            <input type="number" step="0.01" id="price" name="price" required>
+            <button type="submit">Add Item</button>
+        </form>
+    </div>
+</body>
+</html>
